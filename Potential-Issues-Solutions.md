@@ -2,7 +2,7 @@
 > This info is based on what people told me.
 ### Related to:
 * In cases when Details/Hierarchy have nothing in them
-* When C++ Variables on usage contain `nullptr`.
+* When C++ Variables for Subobjects/Components, on usage, contain `nullptr`, though in constructor everything works just fine.
 
 ### In `Live Coding` settings those are main two BP corrupting fellas:
 * Enable Reinstancing.
