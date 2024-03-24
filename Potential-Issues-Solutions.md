@@ -15,10 +15,10 @@
 
 # Nodes might contain additional info that they might not show
 > This info is based on my personal experience.
-* In case of default Gameplay Tags: Nodes might show not what it actually contains. 
+* For me it happened with GameplayTags.
 
 ### Causes:
 * Renaming of the Tags seems to cause something like this.
 
 ### Solutions:
-* In Such case you need to simply recreate the node.[Useful Resources.md](Useful%20Resources.md)
+* In Such case you need to simply recreate the node.
