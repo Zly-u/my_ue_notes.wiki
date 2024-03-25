@@ -1,6 +1,6 @@
 # Live Coding / BP Corruption
 > This info is based on what people told me.
-### Related to:
+### Cases:
 * In cases when Details/Hierarchy have nothing in them
 * When C++ Variables for Subobjects/Components, on usage, contain `nullptr`, though in constructor everything works just fine.
 
