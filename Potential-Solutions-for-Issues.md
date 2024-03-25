@@ -24,9 +24,16 @@
 * In Such case you need to simply recreate the node.
 ------------------------
 
-# PhysicsConstraint doesn't work when the driver doesn't have any collision enabled.
+# PhysicsConstraint doesn't work.
 > This info is based on my personal experience.
 * This is stupid, or I'm stupid, I don't know.
+
+### Cases:
+* When the driver doesn't have any collision enabled.
+* When the driver doesn't have any MESH for collision to even exist.
+
+### Relates to:
+* When you want a physical object to be constrained to a static one.
 
 ### Solutions:
 * Enable collision.
@@ -37,4 +44,4 @@
 * YOU FORGOT HOW UNREAL HEADER TOOL WORKS YOU DUM DUM!!!!!!!!!!!!!!!
 
 ### Solutions:
-* After all the includes add this: `#include "<ThisHeaderName>.generated.h"`
+* After all the includes, add this: `#include "<ThisHeaderName>.generated.h"`
