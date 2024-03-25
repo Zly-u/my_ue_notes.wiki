@@ -15,10 +15,18 @@
 
 # Nodes might contain additional info that they might not show
 > This info is based on my personal experience.
-* For me it happened with GameplayTags.
+* For me, it happened with GameplayTags.
 
 ### Causes:
 * Renaming of the Tags seems to cause something like this.
 
 ### Solutions:
 * In Such case you need to simply recreate the node.
+------------------------
+
+# PhysicsConstraint doesn't work when the driver doesn't have any collision enabled.
+> This info is based on my personal experience.
+* This is stupid, or I'm stupid, I don't know.
+
+### Solutions:
+* Enable collision.
