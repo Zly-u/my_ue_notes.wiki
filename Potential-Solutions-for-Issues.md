@@ -30,3 +30,11 @@
 
 ### Solutions:
 * Enable collision.
+------------------------
+
+# Something doesn't compile when you try to declare your own USTRUCT or whatever UE related.
+> This info is based on my personal experience.
+* YOU FORGOT HOW UNREAL HEADER TOOL WORKS YOU DUM DUM!!!!!!!!!!!!!!!
+
+### Solutions:
+* After all the includes add this: `#include "<ThisHeaderName>.generated.h"`
