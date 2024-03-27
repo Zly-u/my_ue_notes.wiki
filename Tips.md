@@ -8,9 +8,8 @@ WHO EVER MADE IT DID NOT UNDERSTOOD THE PRINCIPLE OF BLUEPRINTS WHAT THE FU-..
 Sorry, I just wasted too much brain cells trying to debug this thing once at work because noTHiNG MADE ANY FUikIG SENSE!!!!!!!!!!
 
 ---
-
 # A funny way to mark BP's event as `Authority Only`
-![weird_comment.png](https://github.com/Zly-u/my_ue_notes/blob/master/res/BP_authority_only_event.png)
+![weird_event](https://github.com/Zly-u/my_ue_notes/blob/master/res/BP_authority_only_event.png)
 
 ---
 # Compile all BPs in the project with a PowerShell script:
@@ -55,3 +54,7 @@ if ($found_project -ne ""){
     Write-Output "no project was found."
 }
 ```
+
+---
+# When project is sus.
+![sus](https://github.com/Zly-u/my_ue_notes/blob/master/res/weird_comment.png)
