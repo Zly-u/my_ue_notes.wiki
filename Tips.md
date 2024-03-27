@@ -11,3 +11,47 @@ Sorry, I just wasted too much brain cells trying to debug this thing once at wor
 
 # A funny way to mark BP's event as `Authority Only`
 ![weird_comment.png](https://github.com/Zly-u/my_ue_notes/blob/master/res/BP_authority_only_event.png)
+
+---
+# Compile all BPs in the project with a PowerShell script:
+> Place into the root directory of the project.
+```ps
+$current_path = Get-Location
+$found_project = ""
+
+Write-Output $current_path
+
+$files = Get-ChildItem $current_path -Filter *.uproject
+$files | Foreach-Object {
+    $found_project = $_.FullName
+    Write-Output $found_project
+}
+
+if ($found_project -ne ""){
+    Start-Process -NoNewWindow -FilePath "EnginePath\Engine\Binaries\Win64\UE4Editor-Cmd.exe" -ArgumentList "$found_project -run=CompileAllBlueprints -IgnoreFolder=/Game/Developers -log=CompileBlueprint.txt" -Wait
+} else {
+    Write-Output "no project was found."
+}
+```
+
+---
+# Maintain DDC in the project with a PowerShell script:
+> Place into the root directory of the project.
+```ps
+$current_path = Get-Location
+$found_project = ""
+
+Write-Output $current_path
+
+$files = Get-ChildItem $current_path -Filter *.uproject
+$files | Foreach-Object {
+    $found_project = $_.FullName
+    Write-Output $found_project
+}
+
+if ($found_project -ne ""){
+    Start-Process -NoNewWindow -FilePath "EnginePath\Engine\Binaries\Win64\UE4Editor-Cmd.exe" -ArgumentList "$found_project -run=DerivedDataCache -fill"
+} else {
+    Write-Output "no project was found."
+}
+```
