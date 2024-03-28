@@ -22,21 +22,7 @@
 
 ### Solutions:
 * In Such case you need to simply recreate the node.
-------------------------
 
-# PhysicsConstraint doesn't work.
-> This info is based on my personal experience.
-* This is stupid, or I'm stupid, I don't know.
-
-### Cases:
-* When the driver doesn't have any collision enabled.
-* When the driver doesn't have any MESH for collision to even exist.
-
-### Relates to:
-* When you want a physical object to be constrained to a static one.
-
-### Solutions:
-* Enable collision.
 ------------------------
 
 # Something doesn't compile when you try to declare your own USTRUCT or whatever UE related.
