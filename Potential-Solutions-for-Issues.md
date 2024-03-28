@@ -45,3 +45,14 @@
 
 ### Solutions:
 * After all the includes, add this: `#include "<ThisHeaderName>.generated.h"`
+
+------------------------
+
+# Datetime doesn't offset when you add +n days/whatever.
+> This info is based on my personal experience.
+* DateTime(CurrentTime) + DateTime(7 days) doesn't work in BP.
+* DateTime(CurrentTime) + Timespan(7 days) works.
+
+### Solutions:
+* Use DateTime + Timespan.
+
