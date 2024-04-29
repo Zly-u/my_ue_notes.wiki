@@ -38,7 +38,7 @@ if "%reg_input%" == "0" (
 REM ================================================================================================================================================
 
 echo.
-echo Would you like to install Prereqs of the engine? [y/n]
+echo Would you like to install Prerequisites of the engine? [y/n]
 set /p "Prereq_input=Input: "
 if "%Prereq_input%" == "y" (
     call :InstallPrereq
