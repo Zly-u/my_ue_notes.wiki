@@ -1,4 +1,5 @@
 # Place this batch script into the root directory of your engine.
+### Change `prerequisites` path to the relevant one for you.
 
 ```bat
 @echo off
