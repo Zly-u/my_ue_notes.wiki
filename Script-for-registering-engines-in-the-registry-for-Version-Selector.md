@@ -1,6 +1,6 @@
 # Place this batch script into the root directory of your engine.
 ### Change `prerequisites` path at the very bottom to the relevant one for you.
-
+### And change `ENGINE_NAME` on the 5th line to the one you need.
 ```bat
 @echo off
 set "variable=%~dp0"
