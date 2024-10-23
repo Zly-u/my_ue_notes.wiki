@@ -71,6 +71,6 @@ if ($found_project -ne ""){
 # Local Notifications work weirdly on the mobile platforms?
 * Well, it's because UE devs are shit at it.
 * So you have to finish their implementation.
-* Yes, even for iOS, on objective-C
+* Yes, even for iOS, in objective-C
 
 ### I hate life.
