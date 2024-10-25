@@ -97,11 +97,6 @@ public:
 void FAndroidFunctionsWrapper::FindClassesAndMethods(){
     JNIEnv* Env = AndroidJavaEnv::GetJavaEnv();
 
-    GameActivityClassID = FJavaWrapper::FindClassGlobalRef(
-        Env,
-        "com/epicgames/unreal/GameActivity", // Path to class to get.
-        false /*unused arg*/
-    );
     AndroidThunkJava_SomeTestJavaFunction = FJavaWrapper::FindMethod(
         Env,
         FJavaWrapper::GameActivityClassID,                  // Class to find method from
