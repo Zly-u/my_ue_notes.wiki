@@ -54,4 +54,77 @@ The `Java_com_epicgames_unreal_GameActivity_` of the C++ function above reflects
 
 # Calling Java function from C++
 
-TODO
+### ProGuard (Might be outdated, but will see)
+UE4 used code obfuscation system called ProGuard on it’s java layer, because of that functions name are modified and C++ references fails due to that name change. You need to add exception to your function in ProGuard configuration, you can find engine directory \Engine\Build\Android\Java\proguard-project.txt. All other linking function that engine used are already there too which shows you a example
+
+```xml
+<gameActivityClassAdditions>
+    <insert>
+        <![CDATA[
+        public boolean AndroidThunkJava_SomeTestJavaFunction(int number)
+        {
+            if(number == 69){
+                return true;
+            }
+            return false;
+        }
+        ]]>
+    </insert>
+</gameActivityClassAdditions>
+```
+
+.h
+```cpp
+#if USE_ANDROID_JNI
+#include <jni.h>
+#include "Android/AndroidJNI.h"
+
+class FAndroidFunctionsWrapper
+{
+public:
+    static jmethodID AndroidThunkJava_SomeTestJavaFunction;
+
+    static void FindClassesAndMethods(JNIEnv* Env);
+}
+
+#endif
+```
+
+.cpp
+```cpp
+
+#include "Android/AndroidJNI.h"
+#include "Android/AndroidApplication.h"
+
+
+void FAndroidFunctionsWrapper::FindClassesAndMethods(){
+    JNIEnv* Env = AndroidJavaEnv::GetJavaEnv();
+
+    GameActivityClassID = FJavaWrapper::FindClassGlobalRef(
+        Env,
+        "com/epicgames/unreal/GameActivity", // Path to class to get.
+        false /*unused arg*/
+    );
+    AndroidThunkJava_SomeTestJavaFunction = FJavaWrapper::FindMethod(
+        Env,
+        FJavaWrapper::GameActivityClassID,                  // Class to find method from
+        "AndroidThunkJava_SomeTestJavaFunction", "(I)Z",    // Method and its signature
+        false /*unused arg*/
+    );
+}
+
+// For Env can potentially use `AndroidJavaEnv::GetJavaEnv();` or `FAndroidApplication::GetJavaEnv();`
+bool AndroidThunkCpp_SomeTestJavaFunction(cpnst int number)
+{
+    JNIEnv* Env = AndroidJavaEnv::GetJavaEnv();
+
+    bool result = FJavaWrapper::CallBooleanMethod(
+        Env,
+        FJavaWrapper::GameActivityThis, // Class to use
+        FAndroidFunctionsWrapper::AndroidThunkJava_SomeTestJavaFunction, // Method to call
+        number // Args... (any amount)
+    );
+
+    return result;
+}
+```
