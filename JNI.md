@@ -46,6 +46,8 @@ extern "C" {
 #endif
 ```
 
+The `Java_com_epicgames_unreal_GameActivity_` of the C++ function above reflects the path where `GameActivity.java` is located, it's important.
+
 # Calling Java function from C++:
 
 TODO
