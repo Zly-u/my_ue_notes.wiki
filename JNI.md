@@ -75,7 +75,6 @@ UE4 used code obfuscation system called ProGuard on it’s java layer, because o
 
 .h
 ```cpp
-#if USE_ANDROID_JNI
 #include <jni.h>
 #include "Android/AndroidJNI.h"
 
@@ -86,8 +85,6 @@ public:
 
     static void FindClassesAndMethods(JNIEnv* Env);
 }
-
-#endif
 ```
 
 .cpp
