@@ -3,6 +3,8 @@
 
 [Signature of Java functions](https://www.rgagnon.com/javadetails/java-0286.html)
 
+[CDATA](https://stackoverflow.com/questions/2784183/what-does-cdata-in-xml-mean)
+
 You can modify internal Java code with help of UPL by injecting the code in the places where `$${TemplateName}$$` exists, for example `gameActivityClassAdditions` in `GameActivity.java.template` file.
 
 # Calling C++ function from Java
