@@ -1,11 +1,11 @@
-# Documentation and info:
+# Documentation and info
 [JNI](https://www3.ntu.edu.sg/home/ehchua/programming/java/JavaNativeInterface.html)
 
 [Signature of Java functions](https://www.rgagnon.com/javadetails/java-0286.html)
 
 You can modify internal Java code with help of UPL by injecting the code in the places where `$${TemplateName}$$` exists, for example `gameActivityClassAdditions` in `GameActivity.java.template` file.
 
-# Calling C++ function from Java:
+# Calling C++ function from Java
 
 For example:
 In `<GameModuleName>_UPL.xml`, for `GameActivity.java.template` you can add:
@@ -48,6 +48,6 @@ extern "C" {
 
 The `Java_com_epicgames_unreal_GameActivity_` of the C++ function above reflects the path where `GameActivity.java` is located, it's important.
 
-# Calling Java function from C++:
+# Calling Java function from C++
 
 TODO
