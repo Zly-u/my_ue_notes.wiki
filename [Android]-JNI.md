@@ -37,7 +37,6 @@ And in C++:
 
 ...
 
-#if PLATFORM_ANDROID
 extern "C" {
     JNI_METHOD void Java_com_epicgames_unreal_GameActivity_onLocalNotificationsPermissionResult(JNIEnv* jenv, jobject self, jboolean bIsGranted)
     {
@@ -51,7 +50,6 @@ extern "C" {
         }
     }
 }
-#endif
 ```
 
 The `Java_com_epicgames_unreal_GameActivity_` of the C++ function above reflects the path where `GameActivity.java` is located, it's important.
