@@ -55,7 +55,7 @@ The `Java_com_epicgames_unreal_GameActivity_` of the C++ function above reflects
 # Calling Java function from C++
 
 ### ProGuard (Might be outdated, but will see)
-UE4 used code obfuscation system called ProGuard on it’s java layer, because of that functions name are modified and C++ references fails due to that name change. You need to add exception to your function in ProGuard configuration, you can find engine directory \Engine\Build\Android\Java\proguard-project.txt. All other linking function that engine used are already there too which shows you a example
+UE4 used code obfuscation system called ProGuard on it’s java layer, because of that functions name are modified and C++ references fails due to that name change. You need to add exception to your function in ProGuard configuration, you can find engine directory `\Engine\Build\Android\Java\proguard-project.txt`. All other linking function that engine used are already there too which shows you a example
 
 ```xml
 <gameActivityClassAdditions>
