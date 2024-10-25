@@ -78,7 +78,7 @@ UE4 used code obfuscation system called ProGuard on it’s java layer, because o
 #include <jni.h>
 #include "Android/AndroidJNI.h"
 
-class FAndroidFunctionsWrapper
+class FAndroidCustomHelperFunctions
 {
 public:
     static jmethodID AndroidThunkJava_SomeTestJavaFunction;
@@ -94,7 +94,7 @@ public:
 #include "Android/AndroidApplication.h"
 
 
-void FAndroidFunctionsWrapper::FindClassesAndMethods(){
+void FAndroidCustomHelperFunctions::FindClassesAndMethods(){
     JNIEnv* Env = AndroidJavaEnv::GetJavaEnv();
 
     AndroidThunkJava_SomeTestJavaFunction = FJavaWrapper::FindMethod(
@@ -113,7 +113,7 @@ bool AndroidThunkCpp_SomeTestJavaFunction(cpnst int number)
     bool result = FJavaWrapper::CallBooleanMethod(
         Env,
         FJavaWrapper::GameActivityThis, // Class to use
-        FAndroidFunctionsWrapper::AndroidThunkJava_SomeTestJavaFunction, // Method to call
+        FAndroidCustomHelperFunctions::AndroidThunkJava_SomeTestJavaFunction, // Method to call
         number // Args... (any amount)
     );
 
