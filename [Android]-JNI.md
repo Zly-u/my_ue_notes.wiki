@@ -105,7 +105,7 @@ void FAndroidCustomHelperFunctions::FindClassesAndMethods(){
     AndroidThunkJava_SomeTestJavaFunction = FJavaWrapper::FindMethod(
         Env,
         FJavaWrapper::GameActivityClassID,                  // Class to find method from
-        "AndroidThunkJava_SomeTestJavaFunction", "(I)Z",    // Method and its signature
+        "AndroidThunkJava_SomeTestJavaFunction", "(I)Z",    // Method name and its Signature
         false /*unused arg*/
     );
 }
