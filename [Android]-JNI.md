@@ -7,7 +7,11 @@
 
 [CDATA](https://stackoverflow.com/questions/2784183/what-does-cdata-in-xml-mean) - [a section of element content that is marked for the parser to interpret as only character data, not markup.](http://en.wikipedia.org/wiki/CDATA)
 
+___
+
 You can modify internal Java code with help of UPL by injecting the code in the places where `$${TemplateName}$$` exists, for example `gameActivityClassAdditions` in `GameActivity.java.template` file.
+
+___
 
 If needed you can always wrap Android features into the preprocessor to cut it out from other platform builds:
 ```cpp
@@ -15,11 +19,11 @@ If needed you can always wrap Android features into the preprocessor to cut it o
 ...
 #endif
 ```
-
+___
 # Calling C++ function from Java
 
 For example:
-In `<GameModuleName>_UPL.xml`, for `GameActivity.java.template` you can add:
+In `<ModuleName>_UPL.xml`, for `GameActivity.java.template` you can add:
 ```xml
 <gameActivityClassAdditions>
     <insert>
@@ -29,6 +33,7 @@ In `<GameModuleName>_UPL.xml`, for `GameActivity.java.template` you can add:
     </insert>
 </gameActivityClassAdditions>
 ```
+___
 And in C++:
 ```cpp
 #include <jni.h>
@@ -51,8 +56,8 @@ extern "C" {
     }
 }
 ```
-
-The `Java_com_epicgames_unreal_GameActivity_` of the C++ function above reflects the path where `GameActivity.java` is located, it's important.
+* The `Java_com_epicgames_unreal_GameActivity_` of the C++ function above reflects the path where `GameActivity.java` is located, it's important.
+* `<ModuleName>_UPL.xml` needs to be placed in the very top level directory of your Plugin/GameModule, where `<ModuleName>.Build.cs` is placed.
 
 # Calling custom Java function from C++
 
@@ -72,7 +77,7 @@ First, add a new function into, for example, GameActivity.java (GameActivity.jav
     </insert>
 </gameActivityClassAdditions>
 ```
-
+___
 Then fetch the said function and wrap it into something to easily execute it:
 .h
 ```cpp
@@ -124,6 +129,6 @@ bool FAndroidCustomHelperFunctions::AndroidThunkCpp_SomeTestJavaFunction(const i
     return result;
 }
 ```
-
+___
 ### ProGuard (Might be outdated, but will see)
-UE4 used code obfuscation system called ProGuard on it’s java layer, because of that functions name are modified and C++ references fails due to that name change. You need to add exception to your function in ProGuard configuration, you can find engine directory `\Engine\Build\Android\Java\proguard-project.txt`. All other linking function that engine used are already there too which shows you a example
+> UE 4 used code obfuscation system called ProGuard on it’s java layer, because of that functions name are modified and C++ references fails due to that name change. You need to add exception to your function in ProGuard configuration, you can find engine directory `\Engine\Build\Android\Java\proguard-project.txt`. All other linking function that engine used are already there too which shows you a example
