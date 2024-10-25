@@ -9,6 +9,13 @@
 
 You can modify internal Java code with help of UPL by injecting the code in the places where `$${TemplateName}$$` exists, for example `gameActivityClassAdditions` in `GameActivity.java.template` file.
 
+If needed you can always wrap Android features into the preprocessor to cut it out from other platform builds:
+```cpp
+#if PLATFORM_ANDROID
+...
+#endif
+```
+
 # Calling C++ function from Java
 
 For example:
@@ -24,12 +31,9 @@ In `<GameModuleName>_UPL.xml`, for `GameActivity.java.template` you can add:
 ```
 And in C++:
 ```cpp
-#if PLATFORM_ANDROID
-    #include <jni.h>
-
-    #include "Android/AndroidJNI.h"
-    #include "Android/AndroidApplication.h"
-#endif
+#include <jni.h>
+#include "Android/AndroidJNI.h"
+#include "Android/AndroidApplication.h"
 
 ...
 
