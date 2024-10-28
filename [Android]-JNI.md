@@ -7,6 +7,7 @@
 
 [CDATA](https://stackoverflow.com/questions/2784183/what-does-cdata-in-xml-mean) - [a section of element content that is marked for the parser to interpret as only character data, not markup.](http://en.wikipedia.org/wiki/CDATA)
 
+[Sentry](https://github.com/getsentry/sentry-unreal) - Can use as an example for JNI related stuff.
 ___
 
 You can modify internal Java code with help of UPL by injecting the code in the places where `$${TemplateName}$$` exists, for example `gameActivityClassAdditions` in `GameActivity.java.template` file.
