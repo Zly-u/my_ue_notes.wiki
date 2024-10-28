@@ -132,3 +132,14 @@ bool FAndroidCustomHelperFunctions::AndroidThunkCpp_SomeTestJavaFunction(const i
 ___
 ### ProGuard (Might be outdated, but will see)
 > UE 4 used code obfuscation system called ProGuard on it’s java layer, because of that functions name are modified and C++ references fails due to that name change. You need to add exception to your function in ProGuard configuration, you can find engine directory `\Engine\Build\Android\Java\proguard-project.txt`. All other linking function that engine used are already there too which shows you a example
+
+### Can edit ProGuard via UPL, example from a Sentry's plugin source:
+```xml
+<proguardAdditions>
+    <insert>
+        -dontwarn io.sentry.unreal.**
+        -keep class io.sentry.** { *; }
+        -keep interface io.sentry.** { *; }
+    </insert>
+</proguardAdditions>
+```
