@@ -42,3 +42,12 @@
 ### Solutions:
 * Use DateTime + Timespan.
 
+------------------------
+
+# When trying to run as a Listen Server with more than 1 player it throws: `Error creating NetDriver`
+
+### Causes:
+* Online Subsystem Plugin is disabled.
+
+### Solutions:
+* Enable the damn plugin.
