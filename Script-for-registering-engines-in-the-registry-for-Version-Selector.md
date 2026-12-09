@@ -1,12 +1,8 @@
-# Place this batch script into the root directory of your engine.
-### Change `prerequisites` path at the very bottom to the relevant one for you.
-### And change `ENGINE_NAME` on the 5th line to the one you need.
-```bat
 @echo off
 set "variable=%~dp0"
 set variable=%variable:~0,-1%
 
-set "ENGINE_NAME={CustomNameHere}"
+set "ENGINE_NAME=engine_name_here"
 
 REM ================================================================================================================================================
 
@@ -62,14 +58,14 @@ REM ============================================================================
     echo.
     echo Registering the Engine in the registry for Version Selector.
     echo Adding: %ENGINE_NAME%
-    reg add "HKEY_CURRENT_USER\Software\Epic Games\Unreal Engine\Builds" /v %ENGINE_NAME% /d "%variable%" /f /t REG_SZ
+    reg add "HKEY_CURRENT_USER\Software\Epic Games\Unreal Engine\Builds" /v "%ENGINE_NAME%" /d "%variable%" /f /t REG_SZ
 EXIT /B 0
 
 
 :UnRegister
     echo.
     echo Unregistering the Engine in the registry for Version Selector.
-    reg delete "HKEY_CURRENT_USER\Software\Epic Games\Unreal Engine\Builds" /v %ENGINE_NAME% /f
+    reg delete "HKEY_CURRENT_USER\Software\Epic Games\Unreal Engine\Builds" /v "%ENGINE_NAME%" /f
 EXIT /B 0
 
 
@@ -81,4 +77,3 @@ REM ============================================================================
     echo Installing prerequisites...
     start /wait .\Engine\Extras\Redist\en-us\UE4PrereqSetup_x64.exe
 EXIT /B 0
-```
