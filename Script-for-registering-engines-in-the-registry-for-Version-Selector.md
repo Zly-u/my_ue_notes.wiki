@@ -1,4 +1,5 @@
-```
+```batch
+
 @echo off
 set "variable=%~dp0"
 set variable=%variable:~0,-1%
