@@ -1,3 +1,4 @@
+```
 @echo off
 set "variable=%~dp0"
 set variable=%variable:~0,-1%
@@ -77,3 +78,4 @@ REM ============================================================================
     echo Installing prerequisites...
     start /wait .\Engine\Extras\Redist\en-us\UE4PrereqSetup_x64.exe
 EXIT /B 0
+```
